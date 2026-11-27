@@ -1,0 +1,107 @@
+EXPERIMENT10
+
+EXPERIMENT 10
+Objective: Deploy a static website on Netlify and a dynamic website on Heroku or AWS.
+1. Aim
+To deploy a static website on Netlify and a dynamic Node.js website on a cloud platform
+(Render).
+• Visual Studio Code (code editor)
+2. Software Required
+• Web Browser (Google Chrome)
+• Git and GitHub (version control and online repository)
+• Node.js and npm
+• Express.js
+• Netlify (free hosting for static sites)
+• Render (cloud platform for the Node.js site)
+3. Description
+Deployment means putting a website on a server so that anyone can open it using a
+link. A static website has only HTML, CSS and JavaScript files, so it can be hosted on
+Netlify directly from a GitHub repository.
+A dynamic website has a server (here Node.js and Express) that creates data when it is
+requested. It needs a platform that can run Node.js, such as Heroku, AWS or Render. In
+this experiment, Render is used. The server reads the port number from
+process.env.PORT, because the cloud platform decides the port.
+
+4. Source Code
+Part A: Static site (index.html)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Static Site</title>
+<style>
+body { font-family: Arial, sans-serif; text-align: center; margin: 30px; }
+</style>
+</head>
+<body>
+<h1>Hello! This is my static website</h1>
+<p>Abhishek Dhasmana - B.Tech Data Science</p>
+<p>Hosted on Netlify.</p>
+
+
+
+</body>
+</html>
+Part B: Dynamic site (public/index.html)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Dynamic Site</title>
+<style>
+body { font-family: Arial, sans-serif; text-align: center; margin: 30px; }
+button { padding: 8px 14px; cursor: pointer; }
+</style>
+</head>
+<body>
+<h1>My Dynamic Website</h1>
+<button id="btn">Get Server Time</button>
+<p id="time"></p>
+<script>
+document.getElementById("btn").addEventListener("click", function () {
+fetch("/api/time")
+.then(function (res) { return res.json(); })
+.then(function (data) {
+document.getElementById("time").textContent = data.time;
+});
+});
+</script>
+</body>
+</html>
+Part B: Dynamic site (server.js)
+const express = require("express");
+const app = express();
+app.use(express.static("public"));
+// The server creates this data every time, so the site is dynamic
+app.get("/api/time", (req, res) => {
+res.json({ time: new Date().toString() });
+});
+// Cloud platforms give the port in process.env.PORT
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log("Server running on port " + PORT));
+Part B: Dynamic site (package.json)
+{
+
+
+
+"name": "dynamic-site",
+"version": "1.0.0",
+"scripts": { "start": "node server.js" },
+"dependencies": { "express": "^4.19.2" }
+}
+6. Output
+The static website was deployed on Netlify and the dynamic website was deployed on
+Render. Both websites are working through live links.
+Static Website Live Link (Netlify): enchanting-macaron-225798.netlify.app
+Dynamic Website Live Link (Render): https://exp10-dynamic-site.onrender.com
+Static Website GitHub Repository: ABHISHEK-DHASMANA/exp10-static-site
+Dynamic Website GitHub Repository: ABHISHEK-DHASMANA/exp10-dynamic-site
+Output Screenshots:
+
+7. Conclusion:
+In this experiment, I deployed a static website on Netlify and a dynamic Node.jswebsite
+on Render. I learned the difference between static and dynamic hosting, how toconnect
+a GitHub repository to a hosting platform, and why the server must use the portgiven by
+the cloud platform.
